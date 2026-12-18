@@ -1,0 +1,43 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "AUTH_SECRET",
+      "description": "Signs session cookies. Any long random string (openssl rand -hex 32).",
+      "requiredAtBoot": true,
+      "generatedForDevelopment": true
+    },
+    {
+      "name": "OPENAI_API_KEY",
+      "description": "Powers every AI feature. Use an OpenAI key (or set AI_BASE_URL for any OpenAI-compatible provider).",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "GOOGLE_CLIENT_ID",
+      "description": "Optional Google sign-in. From Google Cloud Console > APIs & Services > Credentials (OAuth client, redirect /api/auth/google/callback).",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "GOOGLE_CLIENT_SECRET",
+      "description": "Optional Google sign-in. Paired with GOOGLE_CLIENT_ID.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "TAVILY_API_KEY",
+      "description": "Optional live web search for the Research lab. From tavily.com dashboard.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "description": "Optional paid plans. Stripe secret key (sk_...) from dashboard.stripe.com > Developers > API keys.",
+      "requiredAtBoot": false
+    },
+    {
+      "name": "STRIPE_WEBHOOK_SECRET",
+      "description": "Optional paid plans. Signing secret (whsec_...) of the Stripe webhook pointed at /api/billing/webhook.",
+      "requiredAtBoot": false
+    }
+  ]
+}

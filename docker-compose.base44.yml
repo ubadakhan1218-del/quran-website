@@ -1,0 +1,65 @@
+name: nexus-ai
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_PASSWORD: nexus_dev_pw
+      POSTGRES_DB: nexus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexus -d nexus"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    restart: on-failure
+
+  web:
+    image: node:22
+    working_dir: /app
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+    environment:
+      - DATABASE_URL=postgresql://nexus:nexus_dev_pw@db:5432/nexus?schema=public
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - SEED_DEMO=1
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+    env_file:
+      - ./.env.base44-defaults
+      - /run/base44/app.env
+    command: >
+      sh -ec "npm install --no-audit --no-fund &&
+      npx prisma db push --skip-generate &&
+      npx prisma generate &&
+      node scripts/seed.js &&
+      exec npx next dev -H 0.0.0.0 -p 3000"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))\"",
+        ]
+      interval: 10s
+      timeout: 6s
+      retries: 18
+      start_period: 150s
+    restart: on-failure
+
+volumes:
+  pgdata:
+  node_modules:
+  next_cache:

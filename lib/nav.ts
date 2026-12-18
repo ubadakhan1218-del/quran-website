@@ -35,6 +35,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/code", label: "Coding Lab", icon: "code-2" },
       { href: "/research", label: "Research", icon: "search" },
       { href: "/documents", label: "Documents", icon: "file-text" },
+      { href: "/quran", label: "Quran Studio", icon: "book-open" },
     ],
   },
   {

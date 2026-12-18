@@ -1,5 +1,7 @@
 {
-  "email": "demo@nexus.ai",
-  "password": "demo1234",
+  "preview_login": {
+    "email": "demo@nexus.ai",
+    "password": "demo1234"
+  },
   "path": "/dashboard"
 }

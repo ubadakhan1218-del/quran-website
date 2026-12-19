@@ -98,6 +98,13 @@ function mapUpstreamError(status: number, detail: string) {
     );
   }
   if (status === 429) {
+    if (/insufficient_quota|credit_balance_exhausted|exceeded your current quota/i.test(detail)) {
+      return new AiError(
+        "AI_QUOTA",
+        "The AI provider account has no credits left. Add credits to your provider account or switch to another provider key.",
+        402,
+      );
+    }
     return new AiError(
       "AI_RATE_LIMIT",
       "The AI provider is rate limiting requests right now. Try again in a moment.",
